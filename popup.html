@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fogplay Filter</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Fogplay Filter</h1>
+        </header>
+
+        <main>
+            <div class="filter-group">
+                <label for="ram-range">Оперативная память (GB)</label>
+                <div class="range-container">
+                    <input type="number" id="min-ram" placeholder="Мин" min="0" max="128" value="0">
+                    <span>—</span>
+                    <input type="number" id="max-ram" placeholder="Макс" min="0" max="128" value="999">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="price-range">Цена (₽/час)</label>
+                <div class="range-container">
+                    <input type="number" id="min-price" placeholder="Мин" min="0" max="1000" value="0">
+                    <span>—</span>
+                    <input type="number" id="max-price" placeholder="Макс" min="0" max="1000" value="999">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="gpu-filter">Видеокарта</label>
+                <input type="text" id="gpu-filter" placeholder="Например: RTX 3080, GTX 1060">
+            </div>
+
+            <div class="filter-group">
+                <label for="cpu-filter">Процессор</label>
+                <input type="text" id="cpu-filter" placeholder="Например: Intel, AMD, i7">
+            </div>
+
+            <div class="filter-group">
+                <button id="hidden-computers-toggle" class="btn btn-link">
+                    <span>Скрытые компьютеры (<span id="hidden-count">0</span>)</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div id="hidden-computers-list" class="hidden-computers-list" style="display: none;">
+                    <div id="hidden-computers-content">
+                        <p class="empty-message">Нет скрытых компьютеров</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <button id="reset-btn" class="btn btn-secondary">Сбросить</button>
+            <button id="apply-btn" class="btn btn-primary">Применить</button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

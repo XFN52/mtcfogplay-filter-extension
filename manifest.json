@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Fogplay Computer Filter",
+  "version": "1.0",
+  "description": "Фильтрация компьютеров на сайте fogplay.mts.ru по характеристикам",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://fogplay.mts.ru/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://fogplay.mts.ru/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fogplay Filter"
+  }
+}
